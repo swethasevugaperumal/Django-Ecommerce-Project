@@ -1,0 +1,48 @@
+{% extends 'main.html' %}
+
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/order_details.css' %}">
+{% endblock %}
+
+{% block main %}
+<div class="order-details-container">
+
+    <h1>Order Details</h1>
+
+    <div class="order-details-card">
+        {% for i in order_det %}
+
+            <div class="order-image">
+                <img src="{{i.product.pimage.url}}" alt="{{order_det.product.pname}}">
+            </div>
+
+            <div class="order-information">
+
+                <h2>{{i.product.pname}}</h2>
+
+                <p><strong>Order ID:</strong> #{{i.id}}</p>
+                <p><strong>Product Price:</strong> ₹{{i.product.price}}</p>
+                <p><strong>Order Price:</strong> ₹{{i.price}}</p>
+                <p><strong>Quantity:</strong> {{i.quantity}}</p>
+
+                <p>
+                    <strong>Order Status:</strong>
+                    <span class="order-status">{{i.order.status}}</span>
+                </p>
+
+                <p><strong>Ordered On:</strong> {{i.order.created_at}}</p>
+
+            </div>
+        {% endfor %}
+
+    </div>
+
+    <div class="details-buttons">
+        <a href="{% url 'home' %}" class="back-btn">Continue Shopping</a>
+        <a href="{% url 'orders_page' %}" class="orders-btn">My Orders</a>
+    </div>
+
+</div>
+{% endblock %}

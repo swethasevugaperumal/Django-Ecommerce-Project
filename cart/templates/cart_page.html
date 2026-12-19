@@ -1,0 +1,40 @@
+
+{% extends 'main.html' %}
+
+{% block main %}
+<center>
+    <h1>cart items</h1>
+    <table border="1px solid black">
+        <tr>
+            <th>SL NO</th>
+            <th>product image</th>
+            <th>product name</th>
+            <th>price</th>
+            <th>quantity</th>
+            <th>total price</th>
+            <th>action</th>
+        </tr>
+
+        {% for i in cart_products %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td><img src="{{ i.product.pimage.url }}" alt="" style="height:100px; width:100px; border-radius:50%;"></td>
+            <td>{{ i.product.pname }}</td>
+            <td>{{ i.product.price }}</td>
+            <td>
+                <button><a href="{% url 'minus' i.id %}">-</a></button>
+                {{ i.cquantity }}
+                <button><a href="{% url 'plus' i.id %}">+</a></button>
+            </td>
+            <td>{{ i.total_price }}</td>
+            <td>
+                <button><a href="{% url 'remove_cart' i.id %}">remove</a></button>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Total Amount : {{ TA }}</h2>
+    <button><a href="{% url 'check_out' %}">Check out</a></button>
+</center>
+{% endblock %}

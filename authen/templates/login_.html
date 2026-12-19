@@ -1,0 +1,32 @@
+
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
+
+{% block main %}
+<center>
+<div class="login-container">
+    <div class="login-card">
+
+        <!-- <h1>Welcome Back!</h1> -->
+        <p class="subtitle">Login to your account</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="login-links">
+            <a href="{% url 'forgot_pasw' %}">Forgot Password?</a>
+            <a href="{% url 'reset_pasw' %}">Reset Password</a>
+        </div>
+
+    </div>
+</div>
+</cente>
+{% endblock %}

@@ -1,0 +1,29 @@
+
+{% extends 'main.html' %}
+
+{% block main %}
+<center>
+    <h2>Address page</h2>
+    <a href="{% url 'add_address' %}">Add Address</a>
+
+    {% for i in user_address %}
+        <h2>
+            FullName: {{i.fullname}}<br>
+            Mobile: {{i.mobile}}<br>
+            Address: {{i.address_line}}<br>
+            State: {{i.state}}<br>
+            Pincode: {{i.pincode}}<br>
+
+            {% if i.is_default %}
+                correct
+            {% else %}
+                wrong
+            {% endif %}
+        </h2>
+
+        <a href="{% url 'remove_address' i.id %}">Remove</a>
+        <a href="{% url 'update_address' i.id %}">Update</a>
+        <hr>
+    {% endfor %}
+</center>
+{% endblock %}

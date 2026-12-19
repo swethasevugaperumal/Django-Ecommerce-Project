@@ -1,0 +1,46 @@
+{% extends 'main.html' %}
+{% block main %}
+<h2>checkout  page</h2>
+
+<center>
+   <form action="{% url 'place_order' %}" method="POST">
+    {% csrf_token %}
+        <div style="display: flex; justify-content: space-around;">
+            <div>
+                {% for i in address_list %}
+                    <h2>
+                        <input type="radio" name="selected_add" value="{{i.id}}">
+                        FullName: {{i.fullname}}<br>
+                        Mobile: {{i.mobile}}<br>
+                        Address: {{i.address_line}}<br>
+                        State: {{i.state}}<br>
+                        Pincode: {{i.pincode}}<br>
+
+                        {% if i.is_default %}
+                            correct
+                        {% else %}
+                            wrong
+                        {% endif %}
+                    </h2>
+                    <hr>
+                {% endfor %}
+            </div>
+
+            <div>
+                {% for i in cart_value %}
+                    <img src="{{i.product.pimage.url}}" alt="" style="height: 100px; width: 100px;"><br>
+                    {{i.product.pname}}<br>
+                    {{i.product.price}}<br>
+                    {{i.cquantity}}<br>
+                    {{i.total_price}}<br>
+                {% endfor %}
+            </div>
+
+        </div>
+        <h2>Total Amount : {{total_amount}} </h2><br><br>
+        <button type="submit">place order</button>
+    </form>
+</center>
+
+{% endblock %}
+

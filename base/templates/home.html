@@ -1,0 +1,45 @@
+{% extends 'main.html' %}
+
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block main %}
+    <div class="product-container">
+
+        {% for i in all_products %}
+
+            <div class="product-card">
+
+                {% if trend %}
+                    <span class="product-label trending">TRENDING</span>
+                {% endif %}
+
+                {% if offer %}
+                    <span class="product-label offer">OFFER</span>
+                {% endif %}
+
+                <img src="{{i.pimage.url}}" alt="{{i.pname}}">
+
+                <h3>{{i.pname}}</h3>
+
+                <p class="price">₹{{i.price}}</p>
+
+                <div class="product-buttons">
+                    <a href="{% url 'view_prod' i.id %}" class="view-btn">
+                        View Product
+                    </a>
+
+                    <a href="{% url 'add_to_cart' i.id %}" class="cart-btn">
+                        Add to Cart
+                    </a>
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+{% endblock %}

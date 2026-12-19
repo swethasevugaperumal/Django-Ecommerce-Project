@@ -1,0 +1,17 @@
+{% extends 'main.html' %}
+{% block main %}
+    <center>
+        <h2>profile page</h2>
+        <img src="{{prof_img.pic.url }}" alt="" style="height:150;width:150;border: 150px;">
+        <h3>
+            First Name:{{request.user.first_name}}<br>
+            Last Name:{{request.user.last_name}}<br>
+            Email:{{request.user.email}}<br>
+            User Name:{{request.user.username}}<br>
+        </h3>
+        <a href="{% url 'update_profile' %}">update profile</a>
+        <a href="{% url 'reset_pasw' %}">reset password</a>
+        <a href="{% url 'logout_' %}">logout</a>
+
+    </center>
+{% endblock %}

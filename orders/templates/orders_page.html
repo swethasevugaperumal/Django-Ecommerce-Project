@@ -1,0 +1,48 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/orders_page.css' %}">
+{% endblock %}
+
+{% block main %}
+
+<div class="orders-container">
+
+    <h1>My Orders</h1>
+
+    {% for i in all_orders %}
+
+        <div class="order-card">
+
+            <div class="order-id">
+                Order ID: #{{i.id}}
+            </div>
+
+            <p><strong>Total Amount:</strong> ₹{{i.total_amount}}</p>
+
+            <p>
+                <strong>Order Status:</strong>
+                <span class="order-status">{{i.status}}</span>
+            </p>
+
+            <p><strong>Ordered Date:</strong> {{i.created_at}}</p>
+
+            <a href="{% url 'order_details' i.id %}" class="details-btn">
+                VIEW ORDER DETAILS
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <div class="order-card">
+            <h3>No orders found!</h3>
+            <p>You haven't placed any orders yet.</p>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

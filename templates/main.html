@@ -1,0 +1,31 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+   
+    {% block css %}
+    {% endblock %}
+
+     <link rel="stylesheet" href="{% static 'css/nav.css' %}">
+
+</head>
+<body>
+    {% include 'nav.html' %}
+
+    <center>
+        {% if messages %}
+            {% for i in messages %}
+                <h1 style="color:red;">{{i}}</h1>
+            {% endfor %}
+        {% endif %}
+    </center>
+
+    {% block main %}
+    {% endblock %}
+</body>
+</html>

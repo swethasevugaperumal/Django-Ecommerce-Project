@@ -1,0 +1,59 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/view_prod.css' %}">
+{% endblock %}
+
+{% block main %}
+
+<div class="product-details">
+
+    <div class="product-image">
+        <img src="{{product_detail.pimage.url}}" alt="{{product_detail.pname}}">
+    </div>
+
+    <div class="product-info">
+
+        <h1>{{product_detail.pname}}</h1>
+
+        <h2 class="price">₹{{product_detail.price}}</h2>
+
+        <p class="description">{{product_detail.pdesc}}</p>
+
+        <p><b>Available Quantity:</b> {{product_detail.quantity}}</p>
+
+        <p><b>Category:</b> {{product_detail.category.cname}}</p>
+        
+        <div class="buttons">
+            <a href="{% url 'add_to_cart' product_detail.id %}" class="cart-btn">Add to Cart</a>
+
+            <a href="{% url 'home' %}" class="back-btn">Back</a>
+        </div>
+
+    </div>
+
+</div>
+
+<br><br><hr><br><br>
+<center>
+
+        {% for i in rel_prod %}
+            <img src="{{i.pimage.url}}" alt="" style="height: 200px; width: 200px;"><br>
+
+            <h1>{{i.pname}}</h1>
+
+            <h2 class="price">₹{{i.price}}</h2>
+            <a href="{% url 'add_to_cart' i.id}">Add to cart</a>
+            
+            <a href="">Add to Cart</a>
+
+            <a href="{% url 'view_prod' i.id %}" >View Detail</a><br><br>
+            
+
+        {% endfor %}
+</center>
+    
+
+{% endblock %}
+

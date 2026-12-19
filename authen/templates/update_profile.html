@@ -1,0 +1,25 @@
+{% block main %}
+    <center>
+        <h2>Update Profile</h2>
+        <img src="{{prof_img.pic.url }}" alt="" style="height:150;width:150;border: 150px;"><br><br>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+           <input type="file" name="pic" id=""><br><br>
+
+           <label for="id_first_name">username:</label>
+           <input type="text" name="uname" id="" value="{{ request.user.username }}" disabled><br><br>
+
+           <label for="id_first_name">First name:</label>
+           <input type="text" name="fname"  id=""  value="{{ request.user.first_name }}"><br><br>
+
+           <label for="id_last_name">Last name:</label>
+           <input type="text" name="lname" id="" value="{{ request.user.last_name }}"><br><br>
+
+           <label for="id_email">Email:</label>
+           <input type="email" name="email" id="" value="{{ request.user.email }}"><br><br>
+
+           <button type="submit">Update</button>
+        </form>
+    </center>
+{% endblock %}
