@@ -37,7 +37,7 @@ A web-based e-commerce application developed using Python and Django. It allows 
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/swethaperumal2303-create/Django-Ecommerce-Project.git
+   git clone https://github.com/swethasevugaperumal/Django-Ecommerce-Project.git
    ```
 
 2. Navigate to the project folder:
